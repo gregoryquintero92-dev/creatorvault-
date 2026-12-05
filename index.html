@@ -1,0 +1,282 @@
+Crea `index.html` nuevo, pega TODO esto y dale a Commit changes:
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A0D12">
+<meta name="description" content="CreatorVault Monetize: aprende a monetizar, editar video y crecer en redes sociales.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>CreatorVault Monetize</title>
+<style>
+:root{--bg:#0A0D12;--panel:#121821;--panel2:#1A2230;--line:#243044;--txt:#E8EEF7;--mut:#8D9BB3;--g:#10B981;--p:#8B5CF6;--warn:#F59E0B;--red:#EF4444;--grad:linear-gradient(135deg,#10B981,#8B5CF6);--r:16px;--safe:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;min-height:100vh;background-image:radial-gradient(900px 400px at 85% -10%,rgba(139,92,246,.18),transparent),radial-gradient(700px 400px at -10% 10%,rgba(16,185,129,.14),transparent);background-attachment:fixed}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+h1,h2,h3{line-height:1.2}
+small{color:var(--mut)}
+.side{display:none}
+.top{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(10,13,18,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em}
+.logo i{width:32px;height:32px;border-radius:10px;background:var(--grad);display:grid;place-items:center;font-style:normal;font-size:17px;box-shadow:0 0 20px rgba(16,185,129,.4)}
+.logo span b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.xpchip{font-size:12px;font-weight:700;padding:6px 12px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);color:var(--g)}
+main{padding:18px 16px calc(96px + var(--safe));max-width:1150px;margin:auto}
+section.view{display:none;animation:fade .35s ease}
+section.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:40;display:flex;background:rgba(14,19,27,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + var(--safe))}
+.bottom a,.side a{color:var(--mut);text-decoration:none;transition:.2s}
+.bottom a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:600;padding:6px 0;border-radius:12px}
+.bottom a span{font-size:20px;transition:transform .2s}
+.bottom a.on{color:var(--g)}
+.bottom a.on span{transform:translateY(-2px) scale(1.15)}
+@media(min-width:900px){.top{display:none}.bottom{display:none}.side{display:flex;flex-direction:column;gap:6px;position:fixed;left:0;top:0;bottom:0;width:240px;padding:22px 16px;background:rgba(14,19,27,.9);border-right:1px solid var(--line);z-index:30}.side .logo{margin-bottom:22px;font-size:18px}.side a{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;font-weight:600;font-size:14.5px}.side a:hover{background:var(--panel2);color:var(--txt)}.side a.on{background:linear-gradient(90deg,rgba(16,185,129,.18),rgba(139,92,246,.12));color:var(--g);box-shadow:inset 3px 0 0 var(--g)}.side .xpchip{margin-top:auto;text-align:center}main{margin-left:240px;max-width:none;padding:32px 40px 50px}main>section{max-width:1100px;margin:auto}}
+.hero{padding:22px;border-radius:20px;background:linear-gradient(135deg,rgba(16,185,129,.16),rgba(139,92,246,.2));border:1px solid var(--line);margin-bottom:18px}
+.hero h1{font-size:clamp(22px,4vw,32px);letter-spacing:-.02em}
+.hero p{color:var(--mut);margin-top:6px;max-width:640px}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2.sec{font-size:20px;margin:26px 0 12px;display:flex;align-items:center;gap:8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--mut);font-size:13px;font-weight:600;transition:.2s;white-space:nowrap}
+.chip:hover{border-color:var(--p);color:var(--txt)}
+.chip.on{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 4px 16px rgba(139,92,246,.35)}
+.search{width:100%;padding:12px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line);outline:0;margin-bottom:10px}
+.search:focus,.inp:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(16,185,129,.18)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;transition:.25s;position:relative;overflow:hidden}
+.card.click{cursor:pointer}
+.card.click:hover{transform:translateY(-4px);border-color:var(--ac,var(--p));box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.card.click:active{transform:scale(.98)}
+.btn{padding:11px 18px;border-radius:12px;font-weight:700;font-size:14px;transition:.2s;display:inline-flex;gap:8px;align-items:center;justify-content:center}
+.btn.pri{background:var(--grad);color:#fff;box-shadow:0 6px 20px rgba(16,185,129,.25)}
+.btn.pri:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.ghost{background:var(--panel2);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--g);color:var(--g)}
+.btn:active{transform:scale(.96)}
+.btn.sm{padding:7px 12px;font-size:12.5px}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--panel2);border:1px solid var(--line)}
+.b-f{color:var(--g);border-color:rgba(16,185,129,.4)}.b-m{color:var(--warn);border-color:rgba(245,158,11,.4)}.b-a{color:var(--red);border-color:rgba(239,68,68,.4)}
+.disc{font-size:12px;color:var(--mut);margin-top:26px;padding:12px 14px;border:1px dashed var(--line);border-radius:12px}
+.ph{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.pi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:rgba(139,92,246,.15);border:1px solid var(--line)}
+.ph h3{font-size:16px}
+.reqs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.reqs div{background:var(--panel2);border-radius:10px;padding:8px;text-align:center}
+.reqs b{display:block;font-size:11.5px;line-height:1.25}
+.reqs span{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tags span{font-size:10.5px;padding:3px 8px;border-radius:99px;background:rgba(16,185,129,.1);color:var(--g);font-weight:600}
+.tags span:nth-child(even){background:rgba(139,92,246,.12);color:#B79CFF}
+.hk{display:flex;flex-direction:column;gap:6px}
+.hk .cat{font-size:11px;font-weight:700;color:var(--p);text-transform:uppercase;letter-spacing:.06em}
+.hk h3{font-size:15.5px}
+.hk p{font-size:13px;color:var(--mut)}
+.prog{height:7px;background:var(--panel2);border-radius:9px;overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;background:var(--grad);border-radius:9px;transition:width .4s}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.vg h3{font-size:16px}.vg p{font-size:13px;color:var(--mut)}
+.ov{position:fixed;inset:0;z-index:100;background:rgba(3,5,9,.78);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.modal{background:var(--panel);border:1px solid var(--line);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(24px + var(--safe))}
+@media(min-width:700px){.ov{align-items:center}.modal{border-radius:22px;padding:26px}}
+.mh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:14px}
+.mh h2{font-size:20px}
+.x{width:34px;height:34px;border-radius:10px;background:var(--panel2);font-size:16px;flex:none}
+.mb h4{margin:16px 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--g)}
+.mb ul{padding-left:18px;color:#CBD5E6;font-size:14px}.mb li{margin:5px 0}
+.inc{display:grid;gap:8px}
+.inc div{background:var(--panel2);border-radius:12px;padding:10px 12px;font-size:13.5px;border-left:3px solid var(--p)}
+.inc div:nth-child(odd){border-left-color:var(--g)}
+.inc b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.tip{background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.4);border-radius:12px;padding:12px;font-size:13.5px;margin-top:14px}
+.ex{background:var(--panel2);border-left:3px solid var(--g);padding:10px 12px;border-radius:0 10px 10px 0;font-size:13.5px;font-style:italic;margin-top:10px}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:12px;background:var(--panel2);margin:7px 0;cursor:pointer;border:1px solid transparent;user-select:none}
+.ck input{display:none}
+.ck .bx{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:13px;color:transparent;margin-top:1px}
+.ck input:checked+.bx{background:var(--g);border-color:var(--g);color:#06150f}
+.ck input:checked~.tx{opacity:.5;text-decoration:line-through}
+.ck .tx{font-size:14px}
+.calc{display:grid;gap:16px}
+@media(min-width:900px){.calc{grid-template-columns:380px 1fr}}
+.fld{margin-bottom:16px}
+.fld label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:8px}
+.fld label b{color:var(--g)}
+input[type=range]{-webkit-appearance:none;width:100%;height:8px;border-radius:9px;background:var(--panel2);outline:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--grad);border:3px solid var(--bg);cursor:pointer}
+.inp{width:100%;padding:11px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);outline:0}
+.big{font-size:clamp(34px,7vw,52px);font-weight:800;letter-spacing:-.03em}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.kpis div{background:var(--panel2);border-radius:12px;padding:10px;text-align:center}
+.kpis b{display:block;font-size:15px}.kpis span{font-size:11px;color:var(--mut)}
+.leg{display:flex;gap:14px;font-size:12px;color:var(--mut);margin:6px 0 12px;flex-wrap:wrap}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.row{display:grid;grid-template-columns:92px 1fr 70px;gap:8px;align-items:center;padding:6px 8px;border-radius:10px;cursor:pointer;font-size:12.5px}
+.row.sel{background:rgba(16,185,129,.1);outline:1px solid rgba(16,185,129,.5)}
+.bar{display:flex;height:16px;border-radius:6px;overflow:hidden;background:var(--panel2)}
+.bar i{display:block;height:100%}
+.row em{font-style:normal;text-align:right;font-weight:700}
+.saved{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;background:var(--panel2);border-radius:12px;margin:6px 0;font-size:13px}
+.two{display:grid;gap:14px}
+@media(min-width:900px){.two{grid-template-columns:360px 1fr}}
+.sel2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.blk{background:var(--panel2);border-radius:14px;padding:14px;margin-bottom:10px;border-left:4px solid var(--g)}
+.blk.d{border-left-color:var(--p)}.blk.c{border-left-color:var(--warn)}
+.blk h4{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.blk p,.blk li{font-size:14px;color:#D5DEEC}.blk ul{list-style:none}.blk li{padding:4px 0}.blk li b{color:var(--g)}
+.hookopt{display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:6px 0;font-size:13px;cursor:pointer}
+.hookopt.on{border-color:var(--g);background:rgba(16,185,129,.08)}
+.hookopt span{flex:1}
+.pstat{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.ring{position:relative;width:110px;height:110px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:22px}
+.lvl{flex:1;min-width:200px}
+.lvl h3{font-size:20px}
+.wk{margin:20px 0 8px;display:flex;justify-content:space-between;align-items:center}
+.wk h3{font-size:16px}
+.day{display:flex;gap:12px;padding:13px;border-radius:14px;background:var(--panel);border:1px solid var(--line);margin:8px 0;cursor:pointer}
+.day.done{opacity:.55}
+.day.now{border-color:var(--g)}
+.dn{width:42px;height:42px;border-radius:12px;background:var(--panel2);display:grid;place-items:center;font-weight:800;font-size:15px;flex:none}
+.day.done .dn{background:var(--g);color:#06150f}
+.day h4{font-size:14.5px}.day p{font-size:12.5px;color:var(--mut);margin-top:2px}
+.xp{font-size:11px;color:var(--p);font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(90px + var(--safe));transform:translate(-50%,30px);background:var(--grad);color:#fff;padding:10px 18px;border-radius:99px;font-weight:700;font-size:13px;opacity:0;pointer-events:none;transition:.3s;z-index:200}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.cf{position:fixed;z-index:300;pointer-events:none;font-size:20px;animation:cf .9s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--dx),var(--dy)) rotate(360deg);opacity:0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="logo"><i>💎</i><span>Creator<b>Vault</b></span></div><div class="xpchip" data-xp>⚡ 0 XP</div></header>
+<nav class="side"><div class="logo"><i>💎</i><span>Creator<b>Vault</b> Monetize</span></div><a href="#dash" data-v="dash"><span>🧭</span>Estrategias</a><a href="#vault" data-v="vault"><span>🗝️</span>Bóveda Pro</a><a href="#calc" data-v="calc"><span>🧮</span>Simulador</a><a href="#hooks" data-v="hooks"><span>🎣</span>Ganchos y Guiones</a><a href="#plan" data-v="plan"><span>🗓️</span>Plan 30 días</a><div class="xpchip" data-xp>⚡ 0 XP</div></nav>
+<main>
+<section class="view" id="dash"><div class="hero"><h1>Monetiza en <span class="grad">todas las redes</span></h1><p>Requisitos, vías de ingreso y trucos de algoritmo por plataforma. Toca una tarjeta para ver el desglose completo.</p></div><input class="search" id="dq" placeholder="🔎 Buscar plataforma o vía de ingreso…"><div class="chips" id="pChips"></div><div class="grid" id="pGrid"></div><h2 class="sec">⚡ Trucos de Algoritmo, Growth Hacks y Edición</h2><div class="chips" id="hChips"></div><div class="grid" id="hGrid"></div><p class="disc">⚠️ Cifras orientativas. Confirma siempre en el panel oficial de cada plataforma.</p></section>
+<section class="view" id="vault"><div class="hero"><h1>Bóveda de <span class="grad">Métodos Avanzados</span></h1><p>Guías paso a paso con checklist. Tu progreso se guarda en tu dispositivo.</p></div><div class="chips" id="vChips"></div><div class="grid" id="vGrid"></div></section>
+<section class="view" id="calc"><div class="hero"><h1>Simulador de <span class="grad">Ingresos</span></h1><p>RPM nativo + afiliados + patrocinios. Compara todas las plataformas.</p></div><div class="calc"><div class="card"><div class="fld"><label>Vistas mensuales <b id="vV"></b></label><input type="range" id="sV" min="0" max="100" value="50"></div><div class="fld"><label>Nicho</label><div class="chips" id="nChips" style="flex-wrap:wrap;overflow:visible"></div></div><div class="fld"><label>Plataforma principal</label><select class="inp" id="sP"></select></div><div class="fld"><label>Conversión vista → compra <b id="vC"></b></label><input type="range" id="sC" min="1" max="200" value="15"></div><div class="fld"><label>Ganancia por venta <b id="vT"></b></label><input type="range" id="sT" min="1" max="200" value="10"></div><div class="fld"><label>Vistas con patrocinio <b id="vS"></b></label><input type="range" id="sS" min="0" max="100" value="0"></div><button class="btn pri" id="saveCalc" style="width:100%">💾 Guardar cálculo</button></div><div><div class="card" id="res"></div><div class="card" style="margin-top:14px"><h3 style="margin-bottom:6px">📊 Comparativo</h3><div class="leg"><span><i style="background:var(--g)"></i>Nativa</span><span><i style="background:var(--p)"></i>Afiliados</span><span><i style="background:var(--warn)"></i>Patrocinio</span></div><div id="chart"></div></div><div class="card" style="margin-top:14px"><h3 style="margin-bottom:8px">🗂️ Guardados</h3><div id="savedList"></div></div></div></div></section>
+<section class="view" id="hooks"><div class="hero"><h1>Generador de <span class="grad">Ganchos y Guiones</span></h1><p>Gancho → Desarrollo → CTA de monetización. Copiado en un clic.</p></div><div class="two"><div class="card"><div class="fld"><label>Nicho</label><div class="chips" id="hnChips" style="flex-wrap:wrap;overflow:visible"></div></div><div class="fld"><label>Tema</label><input class="inp" id="hTopic" placeholder="ej. ahorrar sin dejar de salir"></div><div class="sel2"><div class="fld"><label>Duración</label><select class="inp" id="hLen"><option value="15">15 s</option><option value="30" selected>30 s</option><option value="60">60 s</option><option value="480">8 min</option></select></div><div class="fld"><label>Estructura</label><select class="inp" id="hStruct"></select></div></div><div class="fld"><label>CTA</label><select class="inp" id="hCta"></select></div><label style="font-size:13px;font-weight:600">Elige gancho</label><div id="hookList"></div><button class="btn pri" id="hGen" style="width:100%;margin-top:10px">🎲 Otra variante</button></div><div><div id="script"></div><div class="card" style="margin-top:14px"><h3 style="margin-bottom:8px">⭐ Favoritos</h3><div id="favs"></div></div></div></div></section>
+<section class="view" id="plan"><div class="hero"><h1>De 0 a <span class="grad">Monetizado</span> en 30 días</h1><p>Una misión por día. Gana XP y sube de nivel.</p></div><div class="card"><div class="pstat" id="pstat"></div></div><div id="days"></div><div style="text-align:center;margin-top:20px"><button class="btn ghost sm" id="resetPlan">↺ Reiniciar plan</button></div></section>
+</main>
+<nav class="bottom"><a href="#dash" data-v="dash"><span>🧭</span>Estrategias</a><a href="#vault" data-v="vault"><span>🗝️</span>Bóveda</a><a href="#calc" data-v="calc"><span>🧮</span>Simulador</a><a href="#hooks" data-v="hooks"><span>🎣</span>Ganchos</a><a href="#plan" data-v="plan"><span>🗓️</span>Plan 30D</a></nav>
+<div class="ov" id="ov"><div class="modal" id="modal"></div></div><div class="toast" id="toast"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const money=n=>n<10?'$'+n.toFixed(2):'$'+Math.round(n).toLocaleString('es-MX');
+const num=n=>Math.round(n).toLocaleString('es-MX');
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
+function copy(text){const ok=()=>toast('✅ Copiado');if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(ok).catch(()=>fb())}else fb();function fb(){const a=document.createElement('textarea');a.value=text;a.style.position='fixed';a.style.opacity=0;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch{toast('No se pudo copiar')}a.remove()}}
+function openModal(html,after){$('#modal').innerHTML=html;$('#ov').classList.add('on');document.body.style.overflow='hidden';$('#modal').scrollTop=0;const x=$('.x',$('#modal'));if(x)x.onclick=closeModal;if(after)after()}
+let onClose=null;function closeModal(){$('#ov').classList.remove('on');document.body.style.overflow='';if(onClose){const f=onClose;onClose=null;f()}}
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeModal()});
+function burst(x,y){['🎉','✨','💰','⚡','🔥','💎'].forEach(em=>{for(let k=0;k<2;k++){const s=document.createElement('span');s.className='cf';s.textContent=em;s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--dx',(Math.random()*240-120)+'px');s.style.setProperty('--dy',(Math.random()*-180-20)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),950)}})}
+const chipHTML=(id,label,on)=>'<button class="chip '+(on?'on':'')+'" data-id="'+id+'">'+label+'</button>';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const P=[
+{id:'yt',n:'YouTube · Videos largos',s:'YouTube',i:'▶️',c:'#FF3B3B',rpm:'RPM $2–$12',req:{f:'1.000 subs',h:'4.000 h',v:'—'},note:'Nivel 1: 500 subs + 3 videos en 90 días + 3.000 h o 3M Shorts. Nivel 2 (anuncios): 1.000 subs + 4.000 h o 10M Shorts en 90 días + AdSense + verificación 2 pasos.',inc:{nat:'AdSense: creador recibe ~55% en largos.',sub:'Membresías desde $0,99, Super Chat, Thanks. YouTube retiene ~30%.',aff:'Enlaces en descripción y fijado. Marca promo pagada.',spo:'Integración 60-90s. CPM marca $15-$50.',dir:'Cursos, plantillas, mentorías con pantalla final y tarjetas.'},hacks:['Miniatura primero, CTR 5-10%.','Gancho 0-30s + re-hook cada 60-90s.','1 largo/semana + 3-5 Shorts de cada uno.']},
+{id:'yts',n:'YouTube · Shorts',s:'Shorts',i:'📱',c:'#FF6B3B',rpm:'RPM $0,02–$0,08',req:{f:'1.000 subs',h:'—',v:'10M / 90 días'},note:'Anuncios: 1.000 subs + 10M Shorts en 90 días. Nivel 1: 500 subs + 3M Shorts. RPM bajo: úsalo como embudo.',inc:{nat:'Fondo de Shorts, ~45% de tu parte asignada.',sub:'Membresías y Supers desde Nivel 1.',aff:'Fijado + enlace perfil + Shopping.',spo:'Mención 5-15s en paquete con largo.',dir:'Shorts con resultado + enlace del canal.'},hacks:['Loop perfecto inicio-fin.','20-40s con cortes cada 2-3s.','1-3/día 30 días seguidos.']},
+{id:'tt',n:'TikTok',s:'TikTok',i:'🎵',c:'#25F4EE',rpm:'RPM $0,40–$1',req:{f:'10.000',h:'—',v:'100K / 30 días'},note:'Rewards: 18+, 10K seguidores, 100K vistas 30d, videos +1 min originales. Shop Afiliados: 1K-5K según país.',inc:{nat:'Rewards por vistas válidas y retención en +1 min.',sub:'LIVE Subs y Regalos.',aff:'Shop 5-30%, suele ser lo más rentable.',spo:'Marketplace y directos.',dir:'Bio, Shop o DM.'},hacks:['2 primeros segundos lo deciden.','SEO: keyword en voz, pantalla y caption.','Responde comentarios con video.']},
+{id:'ig',n:'Instagram · Reels',s:'Instagram',i:'📸',c:'#E1306C',rpm:'Bonos por invitación',req:{f:'~10K subs',h:'—',v:'Invitación'},note:'Bonos por invitación. Suscripciones ~10K + cuenta pro. Regalos y Canales por elegibilidad.',inc:{nat:'Bonos no fiables al inicio.',sub:'Suscripciones + Regalos en Reels.',aff:'Bio, Stories, códigos.',spo:'Vía principal. Desde ~$10 por 1K en nicho.',dir:'DM con palabra clave + Canal.'},hacks:['Contenido para compartir por DM.','Portadas coherentes.','Carruseles guardables de apoyo.']},
+{id:'fb',n:'Facebook',s:'Facebook',i:'👥',c:'#1877F2',rpm:'RPM $0,50–$3',req:{f:'~5.000',h:'—',v:'60K min'},note:'Por invitación. Ref: 5K seguidores + 60K min en 60 días + modo pro + original.',inc:{nat:'Anuncios in-stream y Reels.',sub:'Fans, estrellas, grupos pago.',aff:'Grupos con enlaces, sin spam.',spo:'Bueno en finanzas, hogar, salud.',dir:'Grupos, eventos, Marketplace.'},hacks:['Reutiliza Reels de IG.','Grupo de nicho convierte más.','Directo semanal fijo.']},
+{id:'x',n:'X (Twitter)',s:'X',i:'✖️',c:'#E7E9EA',rpm:'RPM $0,20–$1',req:{f:'500',h:'—',v:'5M imp / 3m'},note:'Reparto: Premium + 500 verificados + 5M impresiones 3 meses + Stripe.',inc:{nat:'Reparto por interacción Premium.',sub:'Suscripciones + propinas.',aff:'Hilos, enlace al final.',spo:'Tech, SaaS, cripto.',dir:'Newsletter y producto en bio.'},hacks:['Hilo sin enlace al inicio.','Responde rápido a grandes.','Video + hilo 5-7 tuits.']},
+{id:'tw',n:'Twitch',s:'Twitch',i:'🎮',c:'#9146FF',rpm:'~$2/1K equiv.',req:{f:'50',h:'8 h / 7 días',v:'3 medias'},note:'Afiliado: 50 + 8h + 7 días + 3 medias en 30d. Partner: 25h + 12 días + 75 medias. Subs 50/50.',inc:{nat:'Anuncios + Bits + incentivos.',sub:'Subs desde $4,99 + Gift.',aff:'Paneles periféricos y juegos.',spo:'Por horas o medias.',dir:'Merch, coaching, Discord pago.'},hacks:['Horario fijo 3-4d/semana.','3-5 clips por directo.','Saluda por nombre al inicio.']},
+{id:'kick',n:'Kick',s:'Kick',i:'🟢',c:'#53FC18',rpm:'~$1,5/1K equiv.',req:{f:'75',h:'5 h / 5 días',v:'3 medias'},note:'Afiliado ref: 75 + 5h en 5 días + 3 medias. Reparto subs alto ~95/5 con condiciones.',inc:{nat:'Incentivos y anuncios por región.',sub:'Subs + propinas.',aff:'Evita apuestas por ley local.',spo:'Menos saturado.',dir:'Discord + digitales.'},hacks:['Nichos medios.','Revisa simulcast.','Clips a cortos.']},
+{id:'rum',n:'Rumble',s:'Rumble',i:'🟩',c:'#85C742',rpm:'$0,5–$4/1K',req:{f:'Sin mínimo',h:'—',v:'—'},note:'Sin mínimo público. Exclusivo paga más. Licenciamiento de virales.',inc:{nat:'Anuncios, más % si exclusivo.',sub:'Premium, Rants.',aff:'Enlaces en descripción.',spo:'Noticias, opinión, outdoor.',dir:'Licencias + propios.'},hacks:['Sube mismo que YT.','Títulos claros.','Envía virales a licencias.']},
+{id:'sub',n:'Substack',s:'Substack',i:'✉️',c:'#FF6719',rpm:'$8–$20/1K lectores',req:{f:'0',h:'—',v:'—'},note:'Sin mínimo. Substack 10% + Stripe. 2-5% gratis pasan a pago. Alt: Beehiiv, Ghost, Kit.',inc:{nat:'Subs $5-$15/mes.',sub:'Fundador y comunidad.',aff:'Herramientas + cruzadas.',spo:'CPM $20-$100 en nicho.',dir:'Cursos, plantillas, consultoría.'},hacks:['Lleva tráfico a tu lista.','Lead magnet 1 página.','1 envío semanal fijo.']}
+];
+const INC_LABELS={nat:'Nativa',sub:'Subs/Membresías',aff:'Afiliados',spo:'Patrocinios',dir:'Venta directa'};
+const H=[
+{cat:'Ganchos',t:'Gancho de 3 segundos',s:'Resultado primero, promesa en 8 palabras, cero saludos.',pts:['Resultado primero.','Contradicción.','Número específico.','Error común.','Pregunta con tensión.'],ex:'"Gané $412 con un video de 20s. Te enseño cómo."'},
+{cat:'Ganchos',t:'Open loop',s:'Promete algo que se resuelve al final.',pts:['Anuncia revelación al final.','Cúmplela, nada de clickbait vacío.','2-3 bucles en largos.'],ex:'"Hay un ajuste que duplica retención. Paso 3."'},
+{cat:'Loops',t:'Loop infinito',s:'Final conecta con principio.',pts:['Cierra con frase que completa el inicio.','Corta sin silencio final.','Ideal 7-20s.'],ex:'Inicio: "Esto cambió mi ahorro…" Fin: "…por eso ahorro así."'},
+{cat:'Retención',t:'Micro-cortes',s:'Cambio visual cada 2-3 segundos.',pts:['Si 3s sin cambio, corta o zoom.','Alterna medio, primer plano, B-roll.','Quita pausas y muletillas.'],ex:'Meta: retención 70% a los 3s.'},
+{cat:'Retención',t:'Interrupt en s 7-10',s:'Cambio brusco contra el abandono.',pts:['Cambia plano, música o fondo.','Pregunta: "¿Y lo peor?".','SFX en el giro.']},
+{cat:'Horarios',t:'Cuándo publicar',s:'30-60 min antes del pico de tu audiencia.',pts:['Prueba 7-9h, 12-14h, 19-22h.','2 semanas por ventana.','Revisa Insights.','Constancia > hora exacta.']},
+{cat:'SEO social',t:'SEO social',s:'TikTok, IG y YT son buscadores.',pts:['Keyword en voz + pantalla + caption.','Usa autocompletado.','3-5 hashtags, no 30.']},
+{cat:'SEO social',t:'Portadas que clican',s:'3 palabras, 1 emoción, alto contraste.',pts:['Rostro u objeto central.','Máx 3 palabras gruesas.','Diseña antes de grabar.']},
+{cat:'SEO social',t:'Comentarios motor',s:'Responde con video y fija CTA.',pts:['Responde con video = series.','Fija enlace o keyword.','Responde 1ª hora.']},
+{cat:'Edición',t:'Subtítulos dinámicos',s:'1-3 palabras por pantalla.',pts:['Auto + corregir.','Gruesa con contorno.','Keyword en color.','Respeta zona segura.']},
+{cat:'Edición',t:'Zoom y J/L-cuts',s:'Ritmo con zoom 110-120%.',pts:['Punch-in en claves.','J-cut: audio antes.','L-cut: audio continúa.']},
+{cat:'Edición',t:'Audio en móvil',s:'Voz limpia y fuerte.',pts:['Voz -6 a -3 dB.','Música -25 a -20 dB.','SFX en cortes.','Música libre.']},
+{cat:'Edición',t:'Formato y export',s:'9:16, 1080x1920, 30fps.',pts:['Largos 1920x1080.','H.264 8-12 Mbps.','Sin marcas de agua.']},
+{cat:'Edición',t:'Flujo 15 min',s:'Corta, ritmo, subs, audio, exporta.',pts:['Corta silencios.','Ordena A/B-roll.','Ritmo + subs.','Mezcla + color + exporta.']}
+];
+const HCATS=['Todos','Ganchos','Loops','Retención','Horarios','SEO social','Edición'];
+const G=[
+{id:'g1',n:'Repurposing Automatizado',i:'♻️',diff:'Media',inv:'$0–$30/mes',time:'3–6 sem',d:'1 pieza pilar en 10-15 piezas para todo.',steps:['Elige pilar de 8+ min.','Transcribe con IA y marca 5-8 momentos.','Corta 20-45s a 9:16 + subs.','3 ganchos por clip.','Programa con Metricool/Buffer.','Convierte a hilo y newsletter.','Repite lo que retenga más.'],tools:['CapCut','Metricool','Buffer'],tip:'Sin marcas de agua y caption adaptado por red.'},
+{id:'g2',n:'Faceless sin rostro',i:'🎭',diff:'Media',inv:'$0–$50',time:'4–8 sem',d:'Voz en off + stock + texto. Escalable.',steps:['Nicho evergreen: finanzas, IA, historia.','Formato: voz + visual + texto.','Guion propio, verifica datos.','Voz tuya o sintética buena.','Stock libre, nada con copyright.','Cambio visual cada 3-5s.','3-5/semana 30 días.'],tools:['CapCut','Canva','Pexels'],tip:'Aporta análisis propio, no solo refrito.'},
+{id:'g3',n:'Tráfico a digitales',i:'🧲',diff:'Media',inv:'$0–$40',time:'2–6 sem',d:'Atención gratis hacia ebook, plantilla o curso.',steps:['1 problema concreto.','MVP en 48h: ebook o plantilla.','Publica en Gumroad/Hotmart $7-$19.','1 enlace, 1 CTA.','1 video diario con CTA.','Captura email + upsell.','Amplifica con $5-10 solo si da ROI.'],tools:['Gumroad','Canva','Notion'],tip:'Si <1% compra, mejora oferta antes de tráfico.'},
+{id:'g4',n:'Licenciar virales',i:'📜',diff:'Media',inv:'$0',time:'2–8 sem',d:'Medios pagan por momentos reales.',steps:['Graba momentos reales propios.','Confirma derechos y permisos.','Guarda original máxima calidad.','Contacta Jukin, Newsflare, Storyful.','Negocia exclusividad y comisión.','Pon contacto en bio.','Anota fecha y lugar.'],tools:['Jukin','Newsflare'],tip:'Lee exclusividad antes de firmar.'},
+{id:'g5',n:'DM automatizado',i:'💬',diff:'Media',inv:'$0–$50/mes',time:'1–4 sem',d:'Keyword en comentarios activa venta por DM.',steps:['Oferta: gratis → $9-$49.','Keyword corta: GUÍA.','Configura ManyChat.','Flujo: saludo → entrega → cualifica → oferta.','Seguimiento 24h.','CTA en video + fijado.','Mide comentarios→DM→ventas.'],tools:['ManyChat','Stripe'],tip:'Respeta ventanas de Meta, no spam.'},
+{id:'g6',n:'Edición Pro móvil',i:'✂️',diff:'Fácil',inv:'$0',time:'1–2 sem',d:'De clip a video pro solo con móvil.',steps:['Proyecto 9:16 1080x1920 30fps.','Ordena A-roll, B-roll, música.','Corta silencios.','Zoom 110-120% en claves.','Subs 1-3 palabras en zona segura.','Voz -6/-3, música -25/-20.','Exporta H.264 y guarda plantilla.'],tools:['CapCut','VN'],tip:'Plantilla propia = 15 min por video.'},
+{id:'g7',n:'Afiliados recurrentes',i:'🔗',diff:'Media',inv:'$0',time:'2–6 sem',d:'SaaS con 20-40% mensual recurrente.',steps:['Busca SaaS recurrente.','Solo lo que probaste.','Review con demo real.','Compara A vs B.','Enlace con UTM.','Declara #ad.','Escala lo que convierte.'],tools:['PartnerStack','Impact'],tip:'Comparativa YT vende años.'},
+{id:'g8',n:'UGC para marcas',i:'📦',diff:'Fácil',inv:'$0',time:'1–3 sem',d:'Marcas pagan por videos sin necesitar audiencia.',steps:['3 muestras con lo que tienes.','Tarifa $50-$150 por video.','Busca en Insense, Billo, DM.','Gancho→problema→producto→prueba→CTA.','2-3 ganchos por entrega.','9:16 + subs, sin música con licencia.','Derechos 30-90d, pide review.'],tools:['Insense','Billo'],tip:'Entrega antes y responde en 24h.'}
+];
+const NICHES={fin:{n:'Finanzas',m:2.6,spon:35,tick:25},tech:{n:'Tech',m:1.7,spon:25,tick:12},ent:{n:'Entretenimiento',m:.75,spon:12,tick:5},gam:{n:'Gaming',m:.8,spon:12,tick:6},life:{n:'Lifestyle',m:1,spon:18,tick:9}};
+const RPMB={yt:4.5,yts:.05,tt:.6,ig:.5,fb:1,x:.5,tw:2,kick:1.6,rum:1.8,sub:9};
+const DAMP={yts:1,tt:1,ig:1,fb:1,x:1};
+const CONVF={yt:1,yts:.3,tt:.35,ig:.4,fb:.3,x:.25,tw:.5,kick:.4,rum:.3,sub:3};
+const HK={
+fin:{n:'Finanzas',hooks:['Nadie te dice esto sobre {t}, pero te cuesta dinero.','Si tienes menos de 30 y no sabes esto de {t}, para.','Pasé de $0 a $1.000 con {t}. 3 errores.','El banco no quiere que sepas esto de {t}.','{t}: lo que haría desde cero hoy.','Gastar $5 en {t} me ahorró $500.'],vis:['Cuenta tapada + cifra gigante','Zoom + texto NO HAGAS ESTO','Antes / después','Calculadora primer plano']},
+tech:{n:'Tech',hooks:['Esto de {t} hace en 10s lo de 2 horas.','Dejé lo de siempre para {t} y dupliqué.','3 apps gratis de {t} que parecen ilegales.','Tu móvil hace esto con {t} y no lo sabías.','No compres de {t} sin ver esto.','Probé {t} 30 días: resultado real.'],vis:['Pantalla con resultado ya','Producto + NO LO COMPRES','Lado a lado con timer','Zoom pantalla con flecha']},
+ent:{n:'Entretenimiento',hooks:['Esto de {t} no debería ser real...','No adivinas cómo termina {t}.','POV: descubres {t}.','90% no sabe esto de {t}.','Lo de {t} es lo más raro del año.','Espera al final de {t}...'],vis:['Spoiler primero + rebobinado','Sorpresa + zoom','ESPERA AL FINAL','Reacción exagerada']},
+gam:{n:'Gaming',hooks:['Truco de {t} que te sube rango en 1 día.','Ajuste de {t} que los pros ocultan.','Dejé de perder en {t} con esto.','Config secreta de {t} injusta.','Gané a 1 de vida con {t}.','3 errores si juegas {t}.'],vis:['Mejor jugada primero','Ajuste con círculo','Antes/después','Facecam + ES INJUSTO']},
+life:{n:'Lifestyle',hooks:['Hice {t} 30 días y cambió esto.','Rutina de {t} que ahorra 2h.','Lo que nadie cuenta de {t}...','5 de {t} que sí y 1 que no.','Así organizo {t} sin estrés.','Dejé de hacer {t} como todos.'],vis:['Cenital antes/después','Timelapse Día1→30','Producto + precio','Vlog espejo + texto']}
+};
+const STRUCT=[{n:'Lista 3 puntos',st:['Punto 1 fácil de {t} con demo','Punto 2 dato contra creencia de {t}','Re-hook: el 3 es el mejor...','Punto 3 avanzado de {t} con cifra']},{n:'Historia → Solución',st:['Tu problema con {t} en 1 frase','Tu error y consecuencia','Cambio paso a paso en {t}','Prueba: antes/después']},{n:'Demo exprés',st:['Resultado de {t} en 2s','Paso 1 en pantalla','Paso 2 + interrupt','Paso 3 y comparativa']}];
+const CTAS={aff:{n:'Afiliado',t:'Dejé en mi bio la herramienta de {t}. Si entras desde ahí me apoyas sin costo.'},prod:{n:'Producto propio',t:'Hice plantilla/guía de {t}. Enlace en perfil.'},foll:{n:'Seguidores',t:'Sígueme: mañana parte 2 de {t}.'},news:{n:'Newsletter',t:'Envío semanal de {t}. Enlace en bio.'},dm:{n:'DM keyword',t:'Comenta GUÍA y te envío la guía de {t} por DM.'},spon:{n:'Marcas',t:'Si tu marca es de {t}, escríbeme: tengo media kit.'}};
+const PLAN=[
+['Semana 1 · Fundación',[['Define nicho','"Ayudo a [quién] a [resultado]". 3 pilares.'],['Analiza 10 rivales','Sus 3 virales, formato y monetización.'],['Optimiza perfil','Foto, keyword, bio + CTA + 1 enlace.'],['Elige plataforma','Cuenta pro + 2FA + requisitos.'],['Setup edición','CapCut, plantilla subs 1080x1920.'],['Banco 30 ideas','Autocompletado y comentarios.'],['Elige vía ingreso','Afiliado, digital, UGC o servicio.']]],
+['Semana 2 · Contenidos 1-7',[['#1 Presentación','Quién eres y promesa.'],['#2 Mito vs realidad','Rompe creencia con demo.'],['#3 Tutorial 30s','Resultado primero.'],['#4 Lista de 3','Re-hook antes del 3.'],['#5 Antes/después','Tu cambio con prueba.'],['#6 Reacción','Viral + tu análisis.'],['#7 Respuesta','Pregunta frecuente + métricas.']]],
+['Semana 3 · Contenidos 8-15',[['#8 Replica mejor','3 ganchos nuevos.'],['#9 Serie P1','Bucle abierto.'],['#10 Serie P2','Cierra y abre otro.'],['#11 Prueba social','Captura o testimonio.'],['#12 A vs B','Compara 2 opciones.'],['#13 Backstage','Tu proceso.'],['#14 Video-respuesta','Comentario + CTA.'],['#15 Oferta suave','Solución + CTA honesto.']]],
+['Semana 4 · Monetiza',[['Activa oferta','1-3 afiliados o producto.'],['Lead magnet','1 página en Canva.'],['Auto DM','Keyword → entrega → oferta.'],['Video conversión','Problema → keyword.'],['Pide monetización','Solicita programa nativo.'],['5 propuestas','DM/email + media kit.'],['Repurposing','3 mejores a 9 piezas.'],['Plan 90 días','Métricas + metas.']]]
+];
+const DAYS=[];PLAN.forEach(a=>a[1].forEach(b=>DAYS.push({n:DAYS.length+1,wk:a[0],t:b[0],d:b[1],xp:DAYS.length<7?10:DAYS.length<22?20:25})));
+const LEVELS=[[0,'Novato 🌱'],[100,'Aprendiz 🔧'],[250,'Creador 🎬'],[400,'Estratega 🧠'],[550,'Monetizado Pro 💎']];
+function route(){const v=(location.hash||'#dash').slice(1);const id=document.getElementById(v)?v:'dash';$$('.view').forEach(s=>s.classList.toggle('on',s.id===id));$$('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===id));window.scrollTo(0,0);if(id==='calc')calc()}
+window.addEventListener('hashchange',route);
+let pf='all',pq='',hf='Todos';
+function renderPlat(){$('#pChips').innerHTML=chipHTML('all','🌐 Todas',pf==='all')+P.map(p=>chipHTML(p.id,p.i+' '+p.s,pf===p.id)).join('');const list=P.filter(p=>(pf==='all'||p.id===pf)&&(!pq||JSON.stringify(p).toLowerCase().includes(pq)));$('#pGrid').innerHTML=list.map(p=>'<article class="card click" data-id="'+p.id+'" style="--ac:'+p.c+'"><div class="ph"><div class="pi">'+p.i+'</div><div><h3>'+p.n+'</h3><small>'+p.rpm+'</small></div></div><div class="reqs"><div><b>'+p.req.f+'</b><span>Subs</span></div><div><b>'+p.req.h+'</b><span>Horas</span></div><div><b>'+p.req.v+'</b><span>Vistas</span></div></div><div class="tags">'+Object.values(INC_LABELS).map(l=>'<span>'+l+'</span>').join('')+'</div></article>').join('')||'<p>Sin resultados.</p>';$$('#pChips .chip').forEach(c=>c.onclick=()=>{pf=c.dataset.id;renderPlat()});$$('#pGrid .card').forEach(c=>c.onclick=()=>platModal(c.dataset.id))}
+$('#dq').addEventListener('input',e=>{pq=e.target.value.trim().toLowerCase();renderPlat()});
+function platModal(id){const p=P.find(x=>x.id===id);openModal('<div class="mh"><div><h2>'+p.i+' '+p.n+'</h2><small>'+p.rpm+'</small></div><button class="x">✕</button></div><div class="mb"><h4>Requisitos</h4><div class="reqs"><div><b>'+p.req.f+'</b><span>Subs</span></div><div><b>'+p.req.h+'</b><span>Horas</span></div><div><b>'+p.req.v+'</b><span>Vistas</span></div></div><p style="font-size:13.5px;color:#CBD5E6;margin-top:8px">'+p.note+'</p><h4>Vías</h4><div class="inc">'+Object.keys(INC_LABELS).map(k=>'<div><b>'+INC_LABELS[k]+'</b>'+p.inc[k]+'</div>').join('')+'</div><h4>Hacks</h4><ul>'+p.hacks.map(h=>'<li>'+h+'</li>').join('')+'</ul><div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn pri" id="goCalc">🧮 Simular</button><button class="btn ghost" id="cpPlat">📋 Copiar</button></div></div>',()=>{$('#goCalc').onclick=()=>{cs.plat=id;store.set('cv_cs',cs);closeModal();location.hash='#calc'};$('#cpPlat').onclick=()=>copy(p.n+'\n'+p.note+'\n'+Object.keys(INC_LABELS).map(k=>'• '+INC_LABELS[k]+': '+p.inc[k]).join('\n'))})}
+function renderHacks(){$('#hChips').innerHTML=HCATS.map(c=>chipHTML(c,c,hf===c)).join('');$('#hGrid').innerHTML=H.map((h,i)=>({h:h,i:i})).filter(o=>hf==='Todos'||o.h.cat===hf).map(o=>'<article class="card click hk" data-i="'+o.i+'"><span class="cat">'+o.h.cat+'</span><h3>'+o.h.t+'</h3><p>'+o.h.s+'</p></article>').join('');$$('#hChips .chip').forEach(c=>c.onclick=()=>{hf=c.dataset.id;renderHacks()});$$('#hGrid .card').forEach(c=>c.onclick=()=>{const h=H[c.dataset.i];openModal('<div class="mh"><div><small style="color:var(--p);font-weight:700">'+h.cat+'</small><h2>'+h.t+'</h2></div><button class="x">✕</button></div><div class="mb"><p>'+h.s+'</p><h4>Cómo</h4><ul>'+h.pts.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+(h.ex?'<div class="ex">'+h.ex+'</div>':'')+'<button class="btn ghost" id="cpH" style="margin-top:14px">📋 Copiar</button></div>',()=>{$('#cpH').onclick=()=>copy(h.t+'\n'+h.pts.join('\n'))})})}
+let vf='Todas';const chk=store.get('cv_chk',{});
+const gProg=g=>{const a=chk[g.id]||[];return Math.round(a.filter(Boolean).length/g.steps.length*100)};
+function renderVault(){$('#vChips').innerHTML=['Todas','Fácil','Media'].map(c=>chipHTML(c,c,vf===c)).join('');$('#vGrid').innerHTML=G.filter(g=>vf==='Todas'||g.diff===vf).map(g=>'<article class="card click vg" data-id="'+g.id+'"><div style="display:flex;justify-content:space-between"><span style="font-size:28px">'+g.i+'</span><span class="badge '+(g.diff==='Fácil'?'b-f':'b-m')+'">'+g.diff+'</span></div><h3 style="margin:8px 0 4px">'+g.n+'</h3><p>'+g.d+'</p><div class="meta"><span class="badge">💵 '+g.inv+'</span><span class="badge">⏱️ '+g.time+'</span></div><div class="prog"><i style="width:'+gProg(g)+'%"></i></div><small>'+gProg(g)+'%</small></article>').join('');$$('#vChips .chip').forEach(c=>c.onclick=()=>{vf=c.dataset.id;renderVault()});$$('#vGrid .card').forEach(c=>c.onclick=()=>guideModal(c.dataset.id))}
+function guideModal(id){const g=G.find(x=>x.id===id);if(!chk[id])chk[id]=g.steps.map(()=>false);openModal('<div class="mh"><div><h2>'+g.i+' '+g.n+'</h2></div><button class="x">✕</button></div><div class="mb"><p>'+g.d+'</p><div class="meta"><span class="badge">'+g.diff+'</span><span class="badge">💵 '+g.inv+'</span><span class="badge">⏱️ '+g.time+'</span></div><h4>Checklist <span id="gp"></span></h4><div class="prog"><i id="gbar" style="width:0"></i></div><div id="gl" style="margin-top:8px">'+g.steps.map((s,i)=>'<label class="ck"><input type="checkbox" data-i="'+i+'" '+(chk[id][i]?'checked':'')+'><span class="bx">✓</span><span class="tx"><b>'+(i+1)+'.</b> '+s+'</span></label>').join('')+'</div><div class="tip">💡 '+g.tip+'</div><div style="display:flex;gap:8px;margin-top:14px"><button class="btn ghost sm" id="gCp">📋 Copiar</button><button class="btn ghost sm" id="gReset">↺ Reset</button></div></div>',()=>{const upd=()=>{const n=chk[id].filter(Boolean).length;$('#gbar').style.width=(n/g.steps.length*100)+'%';$('#gp').textContent='('+n+'/'+g.steps.length+')'};upd();$$('#gl input').forEach(inp=>inp.onchange=()=>{chk[id][inp.dataset.i]=inp.checked;store.set('cv_chk',chk);upd()});$('#gCp').onclick=()=>copy(g.n+'\n'+g.steps.map((s,i)=>(i+1)+'. '+s).join('\n'));$('#gReset').onclick=()=>{chk[id]=g.steps.map(()=>false);store.set('cv_chk',chk);$$('#gl input').forEach(i=>i.checked=false);upd()};onClose=renderVault})}
+let cs=Object.assign({views:50,niche:'fin',plat:'yt',conv:15,tick:25,spon:0},store.get('cv_cs',{}));
+const viewsFrom=s=>{const v=Math.pow(10,3+s/100*4);return Math.round(v/1000)*1000};
+function compute(pid,views,niche,conv,tick,spon){const N=NICHES[niche];const m=DAMP[pid]?1+(N.m-1)*.4:N.m;const native=views/1000*RPMB[pid]*m;const aff=views*(conv/100)*CONVF[pid]*tick;const sp=views/1000*N.spon*(spon/100);return{native:native,aff:aff,sp:sp,total:native+aff+sp}}
+function initCalc(){$('#nChips').innerHTML=Object.keys(NICHES).map(k=>chipHTML(k,NICHES[k].n,cs.niche===k)).join('');$('#sP').innerHTML=P.map(p=>'<option value="'+p.id+'">'+p.i+' '+p.n+'</option>').join('');$('#sV').value=cs.views;$('#sP').value=cs.plat;$('#sC').value=cs.conv;$('#sT').value=cs.tick;$('#sS').value=cs.spon;$$('#nChips .chip').forEach(c=>c.onclick=()=>{cs.niche=c.dataset.id;cs.tick=NICHES[cs.niche].tick;$('#sT').value=cs.tick;calc()});$('#sV').oninput=e=>{cs.views=+e.target.value;calc()};$('#sP').onchange=e=>{cs.plat=e.target.value;calc()};$('#sC').oninput=e=>{cs.conv=+e.target.value;calc()};$('#sT').oninput=e=>{cs.tick=+e.target.value;calc()};$('#sS').oninput=e=>{cs.spon=+e.target.value;calc()}}
+function calc(){store.set('cv_cs',cs);$('#sV').value=cs.views;$('#sP').value=cs.plat;$('#sC').value=cs.conv;$('#sT').value=cs.tick;$('#sS').value=cs.spon;$$('#nChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.id===cs.niche));const views=viewsFrom(cs.views);$('#vV').textContent=num(views);$('#vC').textContent=(cs.conv/100).toFixed(2)+'%';$('#vT').textContent='$'+cs.tick;$('#vS').textContent=cs.spon+'%';const r=compute(cs.plat,views,cs.niche,cs.conv,cs.tick,cs.spon);const p=P.find(x=>x.id===cs.plat);$('#res').innerHTML='<small>'+p.n+' · '+NICHES[cs.niche].n+'</small><div class="big grad">'+money(r.total)+'</div><small>Rango: <b style="color:var(--txt)">'+money(r.total*.6)+' – '+money(r.total*1.5)+'</b>/mes</small><div class="kpis"><div><b>'+money(r.native)+'</b><span>Nativa</span></div><div><b>'+money(r.aff)+'</b><span>Afiliados</span></div><div><b>'+money(r.sp)+'</b><span>Sponsor</span></div></div>';const all=P.map(q=>({q:q,r:compute(q.id,views,cs.niche,cs.conv,cs.tick,cs.spon)})).sort((a,b)=>b.r.total-a.r.total);const max=Math.max(...all.map(a=>a.r.total),1);$('#chart').innerHTML=all.map(o=>'<div class="row '+(o.q.id===cs.plat?'sel':'')+'" data-id="'+o.q.id+'"><span>'+o.q.i+' '+o.q.s+'</span><div class="bar"><i style="width:'+(o.r.native/max*100)+'%;background:var(--g)"></i><i style="width:'+(o.r.aff/max*100)+'%;background:var(--p)"></i><i style="width:'+(o.r.sp/max*100)+'%;background:var(--warn)"></i></div><em>'+money(o.r.total)+'</em></div>').join('');$$('#chart .row').forEach(x=>x.onclick=()=>{cs.plat=x.dataset.id;calc()});renderSaved()}
+let saved=store.get('cv_calcs',[]);
+function renderSaved(){$('#savedList').innerHTML=saved.length?saved.map((s,i)=>'<div class="saved"><span><b>'+esc(s.name)+'</b><br><small>'+money(s.total)+'/mes</small></span><span><button class="btn ghost sm" data-l="'+i+'">Cargar</button> <button class="btn ghost sm" data-d="'+i+'">🗑️</button></span></div>').join(''):'<small>Sin guardados.</small>';$$('[data-l]').forEach(b=>b.onclick=()=>{cs=Object.assign({},saved[b.dataset.l].cs);calc()});$$('[data-d]').forEach(b=>b.onclick=()=>{saved.splice(b.dataset.d,1);store.set('cv_calcs',saved);renderSaved()})}
+$('#saveCalc').onclick=()=>{const views=viewsFrom(cs.views),r=compute(cs.plat,views,cs.niche,cs.conv,cs.tick,cs.spon);saved.unshift({name:P.find(x=>x.id===cs.plat).s+' · '+num(views),total:r.total,cs:{...cs}});saved=saved.slice(0,15);store.set('cv_calcs',saved);renderSaved();toast('💾 Guardado')};
+let hs=Object.assign({niche:'fin',hook:0,struct:0,cta:'aff',topic:'',len:30},store.get('cv_hs',{}));
+let favs=store.get('cv_favs',[]);let visIdx=0;
+const fillT=(s,t)=>s.replace(/\{t\}/g,t);
+const mmss=s=>{s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function initHooks(){$('#hnChips').innerHTML=Object.keys(HK).map(k=>chipHTML(k,HK[k].n,hs.niche===k)).join('');$('#hStruct').innerHTML=STRUCT.map((s,i)=>'<option value="'+i+'">'+s.n+'</option>').join('');$('#hCta').innerHTML=Object.keys(CTAS).map(k=>'<option value="'+k+'">'+CTAS[k].n+'</option>').join('');$('#hStruct').value=hs.struct;$('#hCta').value=hs.cta;$('#hTopic').value=hs.topic;$('#hLen').value=hs.len;$$('#hnChips .chip').forEach(c=>c.onclick=()=>{hs.niche=c.dataset.id;hs.hook=0;$$('#hnChips .chip').forEach(x=>x.classList.toggle('on',x===c));renderScript()});$('#hTopic').oninput=e=>{hs.topic=e.target.value;renderScript()};$('#hLen').onchange=e=>{hs.len=+e.target.value;renderScript()};$('#hStruct').onchange=e=>{hs.struct=+e.target.value;renderScript()};$('#hCta').onchange=e=>{hs.cta=e.target.value;renderScript()};$('#hGen').onclick=()=>{hs.hook=(hs.hook+1)%6;hs.struct=(hs.struct+1)%STRUCT.length;$('#hStruct').value=hs.struct;visIdx=(visIdx+1)%4;renderScript()}}
+function renderScript(){store.set('cv_hs',hs);const N=HK[hs.niche],t=(hs.topic||'tu tema').trim()||'tu tema';$('#hookList').innerHTML=N.hooks.map((h,i)=>'<div class="hookopt '+(i===hs.hook?'on':'')+'" data-i="'+i+'"><span>'+esc(fillT(h,t))+'</span><button class="btn ghost sm" data-c="'+i+'">📋</button></div>').join('');$$('#hookList .hookopt').forEach(el=>el.onclick=e=>{if(e.target.closest('[data-c]')){copy(fillT(N.hooks[el.dataset.i],t));return}hs.hook=+el.dataset.i;renderScript()});const L=hs.len,long=L>=180;const hEnd=long?30:3,cStart=L-(long?40:L<=15?4:6);const steps=STRUCT[hs.struct].st.map(s=>fillT(s,t));const span=cStart-hEnd;const hookTxt=fillT(N.hooks[hs.hook],t),vis=N.vis[visIdx%4];const ctaTxt=fillT(CTAS[hs.cta].t,t);const dev=steps.map((s,i)=>'<li><b>'+mmss(hEnd+span*i/steps.length)+'</b> · '+esc(s)+'</li>').join('');const plain='GANCHO: '+hookTxt+'\nVisual: '+vis+'\n\nDESARROLLO:\n'+steps.join('\n')+'\n\nCTA: '+ctaTxt;$('#script').innerHTML='<div class="blk"><h4>🎣 Gancho 0:00-'+mmss(hEnd)+' <button class="btn ghost sm" data-cp="h">📋</button></h4><p>'+esc(hookTxt)+'</p><p><b>Visual:</b> '+esc(vis)+'</p></div><div class="blk d"><h4>📈 Desarrollo <button class="btn ghost sm" data-cp="d">📋</button></h4><ul>'+dev+'</ul></div><div class="blk c"><h4>💰 CTA <button class="btn ghost sm" data-cp="c">📋</button></h4><p>'+esc(ctaTxt)+'</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" id="cpAll">📋 Copiar todo</button><button class="btn ghost" id="favIt">⭐ Guardar</button></div>';const parts={h:hookTxt+'\nVisual: '+vis,d:steps.join('\n'),c:ctaTxt};$$('[data-cp]').forEach(b=>b.onclick=()=>copy(parts[b.dataset.cp]));$('#cpAll').onclick=()=>copy(plain);$('#favIt').onclick=()=>{favs.unshift({text:plain,title:hookTxt});favs=favs.slice(0,20);store.set('cv_favs',favs);renderFavs();toast('⭐ Guardado')};renderFavs()}
+function renderFavs(){$('#favs').innerHTML=favs.length?favs.map((f,i)=>'<div class="saved"><span style="flex:1"><b style="font-size:13px">'+esc(f.title.slice(0,70))+'</b></span><span><button class="btn ghost sm" data-fc="'+i+'">📋</button> <button class="btn ghost sm" data-fd="'+i+'">🗑️</button></span></div>').join(''):'<small>Sin favoritos.</small>';$$('[data-fc]').forEach(b=>b.onclick=()=>copy(favs[b.dataset.fc].text));$$('[data-fd]').forEach(b=>b.onclick=()=>{favs.splice(b.dataset.fd,1);store.set('cv_favs',favs);renderFavs()})}
+let done=store.get('cv_plan',[]);
+const xpTotal=()=>done.reduce((a,n)=>a+DAYS[n-1].xp,0);
+function updXP(){const x=xpTotal();$$('[data-xp]').forEach(e=>e.textContent='⚡ '+x+' XP')}
+function renderPlan(){const x=xpTotal(),maxXP=DAYS.reduce((a,d)=>a+d.xp,0);let li=0;LEVELS.forEach((l,i)=>{if(x>=l[0])li=i});const next=LEVELS[li+1];const pct=Math.round(done.length/30*100),C=2*Math.PI*46;$('#pstat').innerHTML='<div class="ring"><svg width="110" height="110"><circle cx="55" cy="55" r="46" fill="none" stroke="#1A2230" stroke-width="10"/><circle cx="55" cy="55" r="46" fill="none" stroke="#10B981" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-pct/100))+'"/></svg><b>'+pct+'%</b></div><div class="lvl"><small>Nivel</small><h3>'+LEVELS[li][1]+'</h3><small>'+x+' / '+maxXP+' XP · '+done.length+'/30</small><div class="prog"><i style="width:'+(next?(x-LEVELS[li][0])/(next[0]-LEVELS[li][0])*100:100)+'%"></i></div></div>';const nowDay=(DAYS.find(d=>!done.includes(d.n))||{}).n;let html='',cur='';DAYS.forEach(d=>{if(d.wk!==cur){cur=d.wk;const wd=DAYS.filter(z=>z.wk===cur),c=wd.filter(z=>done.includes(z.n)).length;html+='<div class="wk"><h3>'+cur+'</h3><span class="badge">'+c+'/'+wd.length+'</span></div>'}const isDone=done.includes(d.n);html+='<div class="day '+(isDone?'done':'')+' '+(d.n===nowDay?'now':'')+'" data-n="'+d.n+'"><div class="dn">'+(isDone?'✓':d.n)+'</div><div style="flex:1"><h4>Día '+d.n+' · '+d.t+' <span class="xp">+'+d.xp+' XP</span></h4><p>'+d.d+'</p></div></div>'});$('#days').innerHTML=html;$$('.day').forEach(el=>el.onclick=e=>{const n=+el.dataset.n;if(done.includes(n))done=done.filter(v=>v!==n);else{done.push(n);burst(e.clientX,e.clientY);toast('+'+DAYS[n-1].xp+' XP')}store.set('cv_plan',done);updXP();renderPlan()})}
+$('#resetPlan').onclick=()=>{if(confirm('¿Reiniciar plan?')){done=[];store.set('cv_plan',done);updXP();renderPlan()}};
+renderPlat();renderHacks();renderVault();initCalc();initHooks();renderScript();renderPlan();updXP();route();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+</body>
+</html>
+```
+
+Cuando guardes escribe: LISTO
